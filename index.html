@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎧 Data-Structures Study Music — Ranked</title>
+  <meta name="description" content="Curated study music for data structures: game OSTs, lo-fi, minimalist piano, strings, and more. Fast, low-distraction soundtracks for deep work." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root{
+      --bg:#0e1117; --panel:#121826; --ink:#E6EDF3; --muted:#A9B4C0; --accent:#7EE787; --accent2:#58A6FF;
+      --bad:#FF6B6B; --warn:#FFD166; --good:#7EE787;
+      --card:#121826; --card2:#0f1522; --shadow: 0 8px 30px rgba(0,0,0,.25);
+      --grad1: linear-gradient(135deg,#0b1220 0%,#151c2f 45%,#1a2b4a 100%);
+      --grad2: radial-gradient(1200px 600px at 10% 10%, rgba(88,166,255,.20), transparent 60%),
+               radial-gradient(800px 400px at 90% 20%, rgba(126,231,135,.12), transparent 70%),
+               radial-gradient(700px 300px at 50% 120%, rgba(255,184,107,.12), transparent 70%);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7f9fc; --panel:#ffffff; --ink:#101828; --muted:#5b6b7b;
+        --card:#ffffff; --card2:#f3f6fb; --shadow: 0 8px 30px rgba(16,24,40,.08);
+        --grad1: linear-gradient(135deg,#e6f0ff 0%,#eef6ff 45%,#f7fbff 100%);
+        --grad2: radial-gradient(1200px 600px at 10% 10%, rgba(88,166,255,.20), transparent 60%),
+                 radial-gradient(800px 400px at 90% 20%, rgba(126,231,135,.12), transparent 70%),
+                 radial-gradient(700px 300px at 50% 120%, rgba(255,184,107,.12), transparent 70%);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family: ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";}
+    a{color:var(--accent2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1100px;margin:0 auto;padding:24px}
+    .hero{background:var(--grad1);position:relative;overflow:hidden;border-radius:18px;padding:28px 24px 24px;box-shadow:var(--shadow)}
+    .hero::before{content:"";position:absolute;inset:0;background:var(--grad2);pointer-events:none}
+    .title{font-size:clamp(22px,2.8vw,34px);font-weight:800;letter-spacing:.3px;margin:4px 0 8px}
+    .subtitle{color:var(--muted);font-size:clamp(14px,1.6vw,16px);margin:0 0 14px}
+    .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;border-radius:999px;background:rgba(88,166,255,.12);color:var(--accent2);border:1px solid rgba(88,166,255,.25);margin-right:8px;margin-top:6px}
+    .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:13px;background:#ffffff08;border:1px solid #ffffff20}
+    .nav a:hover{box-shadow:0 0 0 3px rgba(88,166,255,.28)}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    .tool{background:#ffffff08;border:1px solid #ffffff20;color:var(--ink);padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer}
+    .section{margin-top:28px}
+    .section h2{font-size:clamp(18px,2.2vw,24px);margin:0 0 10px}
+    .hint{color:var(--muted);font-size:14px;margin-top:4px}
+    .row{display:grid;gap:18px}
+    .row.cols-3{grid-template-columns:repeat(3,1fr)}
+    .row.cols-2{grid-template-columns:repeat(2,1fr)}
+    .row.cols-1{grid-template-columns:1fr}
+    @media (max-width:960px){.row.cols-3{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.row.cols-3,.row.cols-2{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;gap:14px;padding:12px;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+    .card:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.25);border-color:rgba(88,166,255,.35)}
+    .cover{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#0001}
+    .meta{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .meta h3{font-size:16px;margin:2px 0 0;line-height:1.25}
+    .meta p{margin:0;color:var(--muted);font-size:14px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .tag{font-size:12px;padding:5px 8px;border-radius:10px;border:1px solid #ffffff20;background:#ffffff06}
+    .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid rgba(88,166,255,.32);background:rgba(88,166,255,.12);color:var(--ink);text-decoration:none;font-weight:600;font-size:13px}
+    .btn:hover{box-shadow:0 0 0 3px rgba(88,166,255,.28)}
+    .rate{font-size:12px;margin-left:auto;padding:4px 8px;border-radius:8px;color:#0d1b2a;background:var(--good);font-weight:700}
+    .rate.mid{background:var(--warn)}
+    .rate.low{background:var(--bad);color:#fff}
+    .callout{background:linear-gradient(180deg,#172036,#10172a);border:1px solid rgba(88,166,255,.35);color:var(--ink);padding:14px;border-radius:14px;box-shadow:var(--shadow);display:flex;gap:12px}
+    @media (prefers-color-scheme: light){.callout{background:linear-gradient(180deg,#f3f7ff,#ecf3ff)}}
+    .footer{text-align:center;color:var(--muted);font-size:13px;margin:40px 0 12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="pill">💻 Data Structures</div>
+        <h1 class="title">🎧 Study Music — Ranked from Best → Worst</h1>
+        <p class="subtitle">Pick your soundtrack based on how deep your recursion goes.</p>
+        <div class="nav" aria-label="Section navigation">
+          <a href="#game">🎮 Game OSTs</a>
+          <a href="#lofi">🥈 Lo-Fi / Chillhop</a>
+          <a href="#piano">🎹 Minimalist Piano</a>
+          <a href="#strings">🎻 Strings / Neoclassical</a>
+          <a href="#movie">🎬 Movie OSTs</a>
+          <a href="#lyrics">🎤 Music with Lyrics</a>
+          <a href="#edm">⚡ EDM / High-BPM</a>
+          <a href="#tiktok">📱 TikTok / Random</a>
+          <a href="#how">⚙️ How to Use</a>
+        </div>
+        <div class="toolbar">
+          <button class="tool" id="openTop">▶️ Open Top Picks</button>
+          <button class="tool" id="toggleTheme" aria-pressed="false">🌓 Toggle Theme</button>
+          <span style="color:var(--muted)">Volume rule: if you can’t hear your thoughts, your code can’t either.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Game OSTs -->
+    <section id="game" class="section">
+      <h2>🥇 Game Soundtracks <span class="muted">— Perfect Flow (10/10)</span></h2>
+      <div class="row cols-3">
+        <article class="card">
+          <img class="cover" alt="Celeste cover" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/9/9d/Celeste_cover.png">
+          <div class="meta">
+            <h3>Celeste OST — Lena Raine</h3>
+            <p>Pixel-dream calm; perfect for recursion & dynamic programming.</p>
+            <div class="tags"><span class="tag">Calm</span><span class="tag">Focus</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=Celeste+OST+Lena+Raine">YouTube</a>
+            </div>
+          </div>
+          <div class="rate">10/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Minecraft cover" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png">
+          <div class="meta">
+            <h3>Minecraft — C418</h3>
+            <p>Ambient loops = endless focus.</p>
+            <div class="tags"><span class="tag">Ambient</span><span class="tag">Loopable</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/search/Minecraft%20C418">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">10/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Zelda BOTW soundtrack" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/9/9d/The_Legend_of_Zelda_Breath_of_the_Wild_soundtrack.jpg">
+          <div class="meta">
+            <h3>Zelda: Breath of the Wild — Soundtrack</h3>
+            <p>Peaceful, open-world energy for graphs & trees.</p>
+            <div class="tags"><span class="tag">Piano</span><span class="tag">Atmospheric</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=Zelda+Breath+of+the+Wild+Soundtrack">YouTube</a>
+            </div>
+          </div>
+          <div class="rate">10/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Journey soundtrack cover" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/1/1b/Journey_Soundtrack_Cover.jpg">
+          <div class="meta">
+            <h3>Journey — Austin Wintory</h3>
+            <p>Emotional but stable; long-haul focus fuel.</p>
+            <div class="tags"><span class="tag">Cinematic</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/search/Journey%20Austin%20Wintory%20soundtrack">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">10/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Halo soundtrack" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/6/62/Halo_Original_Soundtrack.jpg">
+          <div class="meta">
+            <h3>Halo — Ambient Mix</h3>
+            <p>Atmospheric concentration booster.</p>
+            <div class="tags"><span class="tag">Ambient</span><span class="tag">Focus</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=Halo+ambient+soundtrack+mix">YouTube</a>
+            </div>
+          </div>
+          <div class="rate">10/10</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Lo-Fi / Chillhop -->
+    <section id="lofi" class="section">
+      <h2>🥈 Lo-Fi / Chillhop <span class="muted">— 9.5/10</span></h2>
+      <div class="row cols-3">
+        <article class="card">
+          <img class="cover" alt="Lofi Girl" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/b/b0/Lofi_Girl_logo.png">
+          <div class="meta">
+            <h3>Lo-Fi Girl — Beats to Study To</h3>
+            <p>Predictable rhythm keeps code flow steady.</p>
+            <div class="tags"><span class="tag">24/7</span><span class="tag">No Lyrics</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@LofiGirl/live">YouTube Live</a>
+            </div>
+          </div>
+          <div class="rate">9.5/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="College Music" src="https://images.weserv.nl/?url=i.scdn.co/image/ab67616d0000b273df7e89d04e1d5b81b622f2ec">
+          <div class="meta">
+            <h3>College Music — Study Beats</h3>
+            <p>Warm, upbeat background for note-rewriting.</p>
+            <div class="tags"><span class="tag">Lo-Fi</span><span class="tag">Instrumental</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/playlist/37i9dQZF1DX8NTLI2TtZa6">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">9.5/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Chillhop Cafe" src="https://images.weserv.nl/?url=i.scdn.co/image/ab67616d0000b273a7b03debdc0d60c21cf43b06">
+          <div class="meta">
+            <h3>Chillhop Cafe — Instrumentals</h3>
+            <p>Keeps you alert without hype.</p>
+            <div class="tags"><span class="tag">Chillhop</span><span class="tag">Instrumental</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/playlist/37i9dQZF1DXdURFimg6Blm">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">9.5/10</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Minimalist Piano -->
+    <section id="piano" class="section">
+      <h2>🥉 Minimalist Piano <span class="muted">— 9/10</span></h2>
+      <div class="row cols-3">
+        <article class="card">
+          <img class="cover" alt="Einaudi Islands" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/e/e1/Ludovico_Einaudi_-_Islands.png">
+          <div class="meta">
+            <h3>Ludovico Einaudi — Islands</h3>
+            <p>Gentle motifs; ideal for algorithm tracing.</p>
+            <div class="tags"><span class="tag">Piano</span><span class="tag">Minimal</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/album/1lQ3ugvGgaUe5hGJ9Q3T4h">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">9/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Philip Glass Glassworks" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/b/b2/Philip_Glass_Glassworks.jpg">
+          <div class="meta">
+            <h3>Philip Glass — Glassworks</h3>
+            <p>Repetitive minimalism = mental metronome.</p>
+            <div class="tags"><span class="tag">Minimalism</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=Philip+Glass+Glassworks+full+album">YouTube</a>
+            </div>
+          </div>
+          <div class="rate">9/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Max Richter Sleep" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/9/9e/Max_Richter_-_Sleep_%28album%29.jpg">
+          <div class="meta">
+            <h3>Max Richter — Sleep</h3>
+            <p>Dreamy, deep-focus atmosphere.</p>
+            <div class="tags"><span class="tag">Ambient Classical</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/album/6s2wP3GzHkYcbH7LpU1Agp">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">9/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Olafur Arnalds re:member" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/d/d2/%C3%93lafur_Arnalds_-_re%3Amember.png">
+          <div class="meta">
+            <h3>Ólafur Arnalds — re:member</h3>
+            <p>Piano + strings for gentle concentration.</p>
+            <div class="tags"><span class="tag">Piano</span><span class="tag">Strings</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/album/3R5p6RzJtVFa9r1sQ2q3gM">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">9/10</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Strings -->
+    <section id="strings" class="section">
+      <h2>🎻 Violin / String Neoclassical <span class="muted">— 7.5–8/10</span></h2>
+      <div class="row cols-3">
+        <article class="card">
+          <img class="cover" alt="Hilary Hahn Bach" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/7/7f/Hilary_Hahn_Bach.jpg">
+          <div class="meta">
+            <h3>Hilary Hahn — Bach Sonatas & Partitas</h3>
+            <p>Precision and control—good for logic proofs.</p>
+            <div class="tags"><span class="tag">Solo Violin</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/album/0rV9vPGg1u1ZzMq5R6QbTf">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">8/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Yo-Yo Ma Bach Cello Suites" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/e/ed/Yo-Yo_Ma_The_Six_Suites_for_Unaccompanied_Cello_by_Johann_Sebastian_Bach.jpg">
+          <div class="meta">
+            <h3>Yo-Yo Ma — Bach Cello Suites</h3>
+            <p>Steady phrasing, calm energy.</p>
+            <div class="tags"><span class="tag">Cello</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/album/6rZAk5C2D53rHQuQuHeO6f">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">8/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Vivaldi Four Seasons" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/4/4a/The_Four_Seasons_-_Vivaldi_-_Karajan.jpg">
+          <div class="meta">
+            <h3>Vivaldi — The Four Seasons (Adagio)</h3>
+            <p>Use slower movements only.</p>
+            <div class="tags"><span class="tag">Baroque</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=Vivaldi+Four+Seasons+Adagio">YouTube</a>
+            </div>
+          </div>
+          <div class="rate">7.5/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Neoclassical Strings" src="https://images.weserv.nl/?url=i.scdn.co/image/ab67616d0000b2734f986e98decb1a97f0fa7d7a">
+          <div class="meta">
+            <h3>Neoclassical Strings — Focus Playlist</h3>
+            <p>Modern ambient violin texture.</p>
+            <div class="tags"><span class="tag">Playlist</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS">Spotify</a>
+            </div>
+          </div>
+          <div class="rate">7.5/10</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Movie Soundtracks -->
+    <section id="movie" class="section">
+      <h2>🎬 Movie Soundtracks <span class="muted">— 6/10</span></h2>
+      <div class="row cols-3">
+        <article class="card">
+          <img class="cover" alt="Interstellar OST" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_OST.jpg">
+          <div class="meta">
+            <h3>Hans Zimmer — Interstellar</h3>
+            <p>Inspiring but too dynamic—your code thinks it’s in a movie.</p>
+            <div class="tags"><span class="tag">Epic</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/album/7E3wB9vZ7OMZ4ZY4N4OaHF">Spotify</a>
+            </div>
+          </div>
+          <div class="rate mid">6/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Inception OST" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/4/4a/Inception_soundtrack_album_cover.jpg">
+          <div class="meta">
+            <h3>Inception — OST</h3>
+            <p>Great for motivation, not for deep logic.</p>
+            <div class="tags"><span class="tag">Epic</span></div>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/album/6kZ42qRrzov54LcAk4onW9">Spotify</a>
+            </div>
+          </div>
+          <div class="rate mid">6/10</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Lyrics -->
+    <section id="lyrics" class="section">
+      <h2>🎤 Music with Lyrics <span class="muted">— 5/10</span></h2>
+      <div class="row cols-3">
+        <article class="card">
+          <img class="cover" alt="Drake Scorpion" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/7/73/Drake_-_Scorpion.png">
+          <div class="meta">
+            <h3>Rap / Pop — Example: Drake</h3>
+            <p>Language interference; brain parses lyrics instead of code.</p>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/search/Drake%20Scorpion">Spotify</a>
+            </div>
+          </div>
+          <div class="rate low">5/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Billie Eilish WWAFAWDWG" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/2/20/Billie_Eilish_-_When_We_All_Fall_Asleep%2C_Where_Do_We_Go%3F.png">
+          <div class="meta">
+            <h3>Alt / Pop — Example: Billie Eilish</h3>
+            <p>Mood shifts break logical flow.</p>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/search/Billie%20Eilish%20When%20we%20all%20fall%20asleep">Spotify</a>
+            </div>
+          </div>
+          <div class="rate low">5/10</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDM -->
+    <section id="edm" class="section">
+      <h2>⚡ EDM / High-BPM <span class="muted">— 4/10</span></h2>
+      <div class="row cols-3">
+        <article class="card">
+          <img class="cover" alt="Avicii True" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/2/23/Avicii_-_True.png">
+          <div class="meta">
+            <h3>Avicii — True</h3>
+            <p>Too stimulating—good for gym, not for graphs.</p>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/search/Avicii%20True">Spotify</a>
+            </div>
+          </div>
+          <div class="rate low">4/10</div>
+        </article>
+
+        <article class="card">
+          <img class="cover" alt="Skrillex Scary Monsters" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/9/9b/Skrillex_-_Scary_Monsters_and_Nice_Sprites.jpg">
+          <div class="meta">
+            <h3>Skrillex — Scary Monsters and Nice Sprites</h3>
+            <p>BPM spikes wreck focus rhythm.</p>
+            <div class="btnrow">
+              <a class="btn" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/search/Skrillex%20Scary%20Monsters%20and%20Nice%20Sprites">Spotify</a>
+            </div>
+          </div>
+          <div class="rate low">4/10</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TikTok -->
+    <section id="tiktok" class="section">
+      <h2>📱 TikTok / Random Mixes <span class="muted">— 3/10</span></h2>
+      <div class="row cols-3">
+        <article class="card">
+          <img class="cover" alt="TikTok logo" src="https://images.weserv.nl/?url=upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg">
+          <div class="meta">
+            <h3>Short-form mixes</h3>
+            <p>Unpredictable, volume jumps, novelty overload.</p>
+          </div>
+          <div class="rate low">3/10</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How -->
+    <section id="how" class="section">
+      <h2>⚙️ How to Use</h2>
+      <div class="row cols-2">
+        <div class="callout">
+          <div>
+            <strong>Session Flow</strong>
+            <ol>
+              <li><strong>Warm-up (5 min):</strong> Lo-Fi or Piano while setting up.</li>
+              <li><strong>Deep Work (45 min):</strong> Game OST + Piano.</li>
+              <li><strong>Cool-Down (10 min):</strong> Strings or Max Richter.</li>
+              <li><strong>Break Time:</strong> Silence or Reward playlist.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="callout">
+          <div>
+            <strong>Quick Ranking</strong>
+            <ul>
+              <li>🥇 Game Soundtracks</li>
+              <li>🥈 Lo-Fi / Chillhop</li>
+              <li>🥉 Minimalist Piano</li>
+              <li>Strings → Movie OSTs → Lyrics → EDM → TikTok</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">Built for deep focus — no fluff, all flow.</p>
+  </div>
+
+  <script>
+    // --- Image fallback (tries proxy -> original -> placeholder) ---
+    const FALLBACK_SVG = encodeURIComponent(`
+      <svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'>
+        <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+          <stop offset='0%' stop-color='#1f2a44'/><stop offset='100%' stop-color='#0f172a'/></linearGradient></defs>
+        <rect width='100%' height='100%' fill='url(#g)'/>
+        <g fill='#7ee787' font-family='system-ui, sans-serif' font-size='18' text-anchor='middle'>
+          <text x='100' y='108'>No Image</text>
+        </g>
+      </svg>`);
+    const FALLBACK_DATA = `data:image/svg+xml;charset=utf-8,${FALLBACK_SVG}`;
+
+    function attachImgFallbacks(){
+      document.querySelectorAll('img.cover').forEach(img=>{
+        let triedAlt=false;
+        const isProxy = img.src.includes('images.weserv.nl/?url=');
+        const altSrc = isProxy ? decodeURIComponent(img.src.split('url=')[1]) : null;
+        img.addEventListener('error', ()=>{
+          const current = img.getAttribute('src') || '';
+          if(isProxy && !triedAlt && altSrc && current!==altSrc){ triedAlt=true; img.src = altSrc; return; }
+          if(!img.dataset.fallbacked){ img.dataset.fallbacked='1'; img.src = FALLBACK_DATA; }
+        });
+      });
+    }
+    document.addEventListener('DOMContentLoaded', attachImgFallbacks);
+
+    // --- Make covers clickable to primary button (Spotify / YouTube) ---
+    function linkCoversToPrimary(){
+      document.querySelectorAll('.card').forEach(card=>{
+        const cover = card.querySelector('img.cover');
+        const primary = card.querySelector('.btnrow a[href*="open.spotify.com"], .btnrow a[href*="youtube.com"], .btnrow a.btn');
+        if(cover && primary){
+          cover.style.cursor='pointer';
+          cover.addEventListener('click', ()=> window.open(primary.href,'_blank','noopener'));
+        }
+      });
+    }
+    document.addEventListener('DOMContentLoaded', linkCoversToPrimary);
+
+    // --- Normalize Spotify links to search (region-proof) ---
+    function normalizeSpotifyLinks(){
+      document.querySelectorAll('.card').forEach(card=>{
+        const title = card.querySelector('.meta h3')?.textContent?.trim();
+        if(!title) return;
+        const q = encodeURIComponent(title);
+        card.querySelectorAll('.btnrow a[href*="open.spotify.com"]').forEach(a=>{
+          try{
+            const url = new URL(a.href);
+            if(!url.pathname.startsWith('/search')) a.href = `https://open.spotify.com/search/${q}`;
+          }catch(e){}
+        });
+      });
+    }
+    document.addEventListener('DOMContentLoaded', normalizeSpotifyLinks);
+
+    // --- Normalize brittle YouTube watch links to searches ---
+    function normalizeYouTubeLinks(){
+      document.querySelectorAll('.card').forEach(card=>{
+        const title = card.querySelector('.meta h3')?.textContent?.trim();
+        if(!title) return;
+        const q = encodeURIComponent(title);
+        card.querySelectorAll('.btnrow a[href*="youtube.com/watch"], .btnrow a[href^="https://youtu.be/"]').forEach(a=>{
+          a.href = `https://www.youtube.com/results?search_query=${q}`;
+        });
+      });
+    }
+    document.addEventListener('DOMContentLoaded', normalizeYouTubeLinks);
+
+    // --- Theme toggle ---
+    const toggleBtn = document.getElementById('toggleTheme');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
+    function setTheme(mode){ document.documentElement.style.colorScheme=mode; localStorage.setItem('study-theme',mode); toggleBtn.setAttribute('aria-pressed', mode==='dark'?'true':'false'); }
+    (function initTheme(){ const saved=localStorage.getItem('study-theme'); setTheme(saved || (prefersLight.matches?'light':'dark')); })();
+    toggleBtn.addEventListener('click', ()=>{ const cur = localStorage.getItem('study-theme') || (prefersLight.matches?'light':'dark'); setTheme(cur==='dark'?'light':'dark'); });
+
+    // --- Open top picks quick start ---
+    document.getElementById('openTop').addEventListener('click', ()=>{
+      const urls = [
+        'https://www.youtube.com/results?search_query=Celeste+OST+Lena+Raine',
+        'https://open.spotify.com/search/Minecraft%20C418',
+        'https://www.youtube.com/results?search_query=Zelda+Breath+of+the+Wild+Soundtrack',
+        'https://open.spotify.com/search/Journey%20Austin%20Wintory%20soundtrack',
+        'https://www.youtube.com/results?search_query=Halo+ambient+soundtrack+mix'
+      ];
+      urls.forEach(u => window.open(u,'_blank','noopener'));
+    });
+  </script>
+</body>
+</html>
